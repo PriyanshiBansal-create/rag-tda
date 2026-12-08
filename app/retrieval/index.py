@@ -81,7 +81,9 @@ class CourseIndex:
         collection = _vector_store().get_collection(self.course_id, embedder.name)
         ids = [c["id"] for c in self.chunks]
         existing = collection.get(ids=ids, include=["embeddings"])
-        stored = dict(zip(existing["ids"], existing["embeddings"] or []))
+        # Chroma returns embeddings as a NumPy array; never use it in a boolean check.
+        existing_vectors = existing.get("embeddings")
+        stored = dict(zip(existing["ids"], existing_vectors if existing_vectors is not None else []))
         missing = [i for i, chunk_id in enumerate(ids) if chunk_id not in stored]
         if missing:
             vectors = embedder.embed_documents([texts[i] for i in missing])
