@@ -58,7 +58,7 @@ Upload slides ──► structure-aware chunks ──► hybrid index (BM25 + em
 
 ### Deploy on Render
 
-This app can be deployed as a Docker web service using the repository's `render.yaml` Blueprint. Push the project to a GitHub repository, then in Render choose **New → Blueprint**, connect that repository, and apply the Blueprint. It creates a web service with a persistent disk for SQLite, uploaded files, and the Chroma database. The disk requires a paid Render plan.
+This app can be deployed as a Docker web service using the repository's `render.yaml` Blueprint. Push the project to a GitHub repository, then in Render choose **New → Blueprint**, connect that repository, and apply the Blueprint. The Blueprint uses Render's Free web service tier and does not attach a paid persistent disk. **Free-tier storage is temporary:** the SQLite database, uploaded files, and local Chroma database can be lost after a restart, redeploy, or service replacement. Use it for a demo with disposable data; reliable persistent storage requires an external database/storage service or a paid disk.
 
 In the Render dashboard, set `LLM_API_KEY` under the service's **Environment** settings (use a key for the provider selected by `LLM_PROVIDER`, default `groq`). Keep the key in Render's secret environment variable field; do not commit it to `.env` or `render.yaml`. Render provides the public `onrender.com` URL after the first successful deploy. The health endpoint is `/api/health`.
 
