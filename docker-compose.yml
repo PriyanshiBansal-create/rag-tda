@@ -1,0 +1,14 @@
+services:
+  rag-slcm:
+    build: .
+    ports: ["8000:8000"]
+    env_file: .env
+    # These override .env: inside the container the server must listen on all interfaces.
+    environment:
+      HOST: 0.0.0.0
+      PORT: "8000"
+      DATA_DIR: /data
+    volumes:
+      - slcm-data:/data
+volumes:
+  slcm-data:

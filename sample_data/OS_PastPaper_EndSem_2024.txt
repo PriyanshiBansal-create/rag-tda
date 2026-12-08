@@ -1,0 +1,12 @@
+SAMPLE PAPER (synthetic) — END SEMESTER EXAMINATION, NOVEMBER 2024
+OPERATING SYSTEMS (CSE 3101)        Time: 3 Hours      Max Marks: 50
+
+1a. Define a process. Draw and explain the process state transition diagram. [5 marks]
+1b. What information is stored in a Process Control Block? [3 marks]
+2a. Explain the convoy effect in FCFS scheduling with an example. [4 marks]
+2b. Five processes arrive at time 0 with bursts 10, 1, 2, 1 and 5 ms. Compute average waiting time for SJF and Round Robin with quantum 1 ms. [6 marks]
+3a. Explain priority scheduling. How does aging solve starvation? [4 marks]
+4a. Explain paging with a neat diagram. How does paging avoid external fragmentation? [5 marks]
+4b. With a TLB hit ratio of 80%, TLB access 20 ns and memory access 100 ns, compute the effective access time. [3 marks]
+5a. For the reference string 7 0 1 2 0 3 0 4 2 3 0 3 2 with 3 frames, find page faults using FIFO and LRU. [6 marks]
+5b. What is thrashing? How can it be prevented? [4 marks]
